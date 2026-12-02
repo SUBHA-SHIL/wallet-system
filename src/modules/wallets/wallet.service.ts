@@ -46,4 +46,31 @@ export const walletService = {
         return walletRepository.deposit(input);
     },
 
+
+    async withdraw(input: {
+        walletId: string;
+        userId: string;
+        amountPaise: string;
+    }) {
+        if (!/^[0-9]+$/.test(input.amountPaise)) {
+            throw new AppError(
+                "amountPaise must be a positive integer string",
+                400,
+            );
+        }
+
+        const amount = BigInt(input.amountPaise);
+        const maxBigInt = 9_223_372_036_854_775_807n;
+
+        if (amount <= 0n || amount > maxBigInt) {
+            throw new AppError(
+                "amountPaise is outside the allowed range",
+                400,
+            );
+        }
+
+        return walletRepository.withdraw(input);
+    },
+
+
 };

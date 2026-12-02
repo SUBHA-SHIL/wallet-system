@@ -24,3 +24,10 @@ export class NotFoundError extends AppError {
   }
 }
 
+export class InsufficientFundsError extends AppError {
+  constructor(message: string) {
+    super(message, 409);
+    this.name = "InsufficientFundsError";
+  }
+}
+

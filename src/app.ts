@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 
 import { pool } from "./lib/db.js";
-import { walletRoutes } from "./modules/wallets/wallert.routes.js";
+import { walletRoutes } from "./modules/wallets/wallet.routes.js";
 import { AppError } from "./common/errors/app-errors.js";
 
 export function buildApp() {

@@ -21,6 +21,16 @@ type DepositRequest = FastifyRequest<{
     };
 }>;
 
+type WithdrawRequest = FastifyRequest<{
+    Params: {
+        walletId: string;
+    };
+    Body: {
+        userId: string;
+        amountPaise: string;
+    };
+}>;
+
 export async function createWalletController(
     request: CreateWalletRequest,
     reply: FastifyReply,
@@ -52,4 +62,23 @@ export async function depositController(
     success: true,
     data: result,
   });
+}
+
+export async function withdrawController(
+    request: WithdrawRequest,
+    reply: FastifyReply,
+) {
+    const { walletId } = request.params;
+    const { userId, amountPaise } = request.body;
+
+    const result = await walletService.withdraw({
+        walletId,
+        userId,
+        amountPaise,
+    });
+
+    return reply.code(201).send({
+        success: true,
+        data: result,
+    });
 }
